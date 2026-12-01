@@ -7,6 +7,8 @@ public class Shooting : MonoBehaviour
     public float range = 100f;
     public AudioClip gunSound;
     public AudioClip emptySound;
+    public bool hasGun = false;
+    public GameObject heldGun;
 
     public int ammo = 10;
     public TextMeshProUGUI ammoText;
@@ -17,10 +19,18 @@ public class Shooting : MonoBehaviour
     {
         audioSource = GetComponent<AudioSource>();
         UpdateAmmoUI();
+
+        if (ammoText != null)
+            ammoText.gameObject.SetActive(hasGun);
+
+        if (heldGun != null)
+            heldGun.SetActive(hasGun);
     }
     void Update()
     {
         if (Time.timeScale == 0f) return;
+
+        if (!hasGun) return;
 
         if (Input.GetMouseButtonDown(0))
             Shoot();
@@ -54,6 +64,20 @@ public class Shooting : MonoBehaviour
     {
         ammo += amount;
         UpdateAmmoUI();
+    }
+
+    public void UnlockPistol(int bullets)
+    {
+        hasGun = true;
+        ammo += bullets;
+
+        if (ammoText != null)
+            ammoText.gameObject.SetActive(true);
+
+        UpdateAmmoUI();
+
+        if (heldGun != null)
+            heldGun.SetActive(true);
     }
 
     void UpdateAmmoUI()
