@@ -6,12 +6,17 @@ public class Enemyhealth : MonoBehaviour
     public int health;
     public AudioClip deathSound;
 
-    Renderer rend;
+    Renderer[] rends;
+    Color[] baseColors;
     bool isDead = false;
 
     void Start()
     {
-        rend = GetComponent<Renderer>();
+        rends = GetComponentsInChildren<Renderer>();
+        baseColors = new Color[rends.Length];
+
+        for (int i = 0; i < rends.Length; i++)
+            baseColors[i] = rends[i].material.color;
     }
 
     public void TakeDamage()
@@ -23,7 +28,6 @@ public class Enemyhealth : MonoBehaviour
         if (health <= 0)
         {
             isDead = true;
-            Gamemanager.instance.EnemyKilled();
 
             if (deathSound != null)
                 AudioSource.PlayClipAtPoint(deathSound, transform.position);
@@ -38,8 +42,12 @@ public class Enemyhealth : MonoBehaviour
 
     IEnumerator FlashRed()
     {
-        rend.material.color = Color.red;
+        foreach (Renderer r in rends)
+            r.material.color = Color.red;
+
         yield return new WaitForSeconds(0.1f);
-        rend.material.color = Color.white;
+
+        for (int i = 0; i < rends.Length; i++)
+            rends[i].material.color = baseColors[i];
     }
 }

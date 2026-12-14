@@ -1,12 +1,12 @@
 fileFormatVersion: 2
-guid: 86ab2f3861d9fb2459f4933c39d46cc4
+guid: 7d78a70a251fc6a4592f5517fc0197ae
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
   externalObjects: {}
   materials:
     materialImportMode: 2
-    materialName: 1
+    materialName: 0
     materialSearch: 1
     materialLocation: 1
     searchTexturesGlobally: 0
@@ -34,7 +34,7 @@ ModelImporter:
     isReadable: 0
   meshes:
     lODScreenPercentages: []
-    globalScale: 0.02
+    globalScale: 2
     meshCompression: 0
     addColliders: 0
     useSRGBMaterialColor: 1
@@ -92,7 +92,7 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
-    globalScale: 0.02
+    globalScale: 0.019999998
     rootMotionBoneName: 
     hasTranslationDoF: 0
     hasExtraRoot: 0
