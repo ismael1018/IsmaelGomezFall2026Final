@@ -70,8 +70,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 300b6757f761f564199fbe85c8afeeb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAi
-  isChasing: 0
+  isChasing: 1
   chaseVoice: {fileID: 8300000, guid: a378b485d6192a94a9b15c742ac0a2a1, type: 3}
+  debugPath: 1
 --- !u!195 &5154317867025112865
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -81,7 +82,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 7488388272488817097}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5000001
+  m_Radius: 0.3
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -261,6 +262,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Licker
       objectReference: {fileID: 0}
+    - target: {fileID: 2467183721341166477, guid: 86ab2f3861d9fb2459f4933c39d46cc4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ec956bfb5c5415c48a035118ee4db3cc, type: 2}
+    - target: {fileID: 4764976290277464381, guid: 86ab2f3861d9fb2459f4933c39d46cc4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ec956bfb5c5415c48a035118ee4db3cc, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

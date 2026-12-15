@@ -28,7 +28,13 @@ public class EnemyAi : MonoBehaviour
             Invoke(nameof(Speak), Random.Range(0f, 1.5f));
         }
 
-        agent.SetDestination(player.position);
+        if (!agent.isOnNavMesh) return;
+
+        Vector3 target = player.position;
+        if (NavMesh.SamplePosition(player.position, out NavMeshHit hit, 1.5f, NavMesh.AllAreas))
+            target = hit.position;
+
+        agent.SetDestination(target);
     }
 
     void Speak()
