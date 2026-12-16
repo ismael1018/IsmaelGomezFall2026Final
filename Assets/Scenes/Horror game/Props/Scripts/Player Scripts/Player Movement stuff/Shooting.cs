@@ -37,6 +37,8 @@ public class Shooting : MonoBehaviour
     }
     void Update()
     {
+        ammoText.enabled = hasGun || hasShotgun;
+
         if (Time.timeScale == 0f) return;
 
         HandleSwitching();

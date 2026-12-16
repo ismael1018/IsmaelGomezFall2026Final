@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
@@ -5,7 +6,7 @@ public class RoomNameUI : MonoBehaviour
 {
     public static RoomNameUI Instance;
     TextMeshProUGUI text;
-    string current = "";
+    List<RoomZone> zones = new List<RoomZone>();
 
     void Awake()
     {
@@ -14,16 +15,21 @@ public class RoomNameUI : MonoBehaviour
         text.text = "";
     }
 
-    public void Show(string roomName)
+    public void Enter(RoomZone zone)
     {
-        current = roomName;
-        text.text = roomName;
+        zones.Remove(zone);
+        zones.Add(zone);
+        Refresh();
     }
 
-    public void Clear(string roomName)
+    public void Exit(RoomZone zone)
     {
-        if (current != roomName) return;   
-        current = "";
-        text.text = "";
+        zones.Remove(zone);
+        Refresh();
+    }
+
+    void Refresh()
+    {
+        text.text = zones.Count > 0 ? zones[zones.Count - 1].RoomName : "";
     }
 }

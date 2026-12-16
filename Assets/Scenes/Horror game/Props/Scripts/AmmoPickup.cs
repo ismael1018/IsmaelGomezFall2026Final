@@ -10,8 +10,8 @@ public class AmmoPickup : MonoBehaviour, IInteractable
     public AudioClip pickupSound;
     [Range(0f, 5f)] public float volume = 1f;
 
-    public GameObject enemyToSpawn;
-    public Transform spawnPoint;
+    public GameObject[] enemiesToSpawn;
+    public Transform[] spawnPoints;
 
     public void Interact()
     {
@@ -26,7 +26,7 @@ public class AmmoPickup : MonoBehaviour, IInteractable
             }
         }
 
-        SpawnEnemy();
+        SpawnEnemies();
 
         if (pickupSound != null)
             AudioSource.PlayClipAtPoint(pickupSound, transform.position, volume);
@@ -34,15 +34,18 @@ public class AmmoPickup : MonoBehaviour, IInteractable
         Destroy(gameObject);
     }
 
-    void SpawnEnemy()
+    void SpawnEnemies()
     {
-        if (enemyToSpawn == null || spawnPoint == null) return;
+        for (int i = 0; i < spawnPoints.Length && i < enemiesToSpawn.Length; i++)
+        {
+            Vector3 pos = spawnPoints[i].position;
+            pos += new Vector3(Random.Range(-0.5f, 0.5f), 0f, Random.Range(-0.5f, 0.5f));
 
-        Vector3 pos = spawnPoint.position;
-        if (NavMesh.SamplePosition(pos, out NavMeshHit hit, 3f, NavMesh.AllAreas))
-            pos = hit.position;
+            if (NavMesh.SamplePosition(pos, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+                pos = hit.position;
 
-        GameObject e = Instantiate(enemyToSpawn, pos, spawnPoint.rotation);
-        e.GetComponent<EnemyAi>().isChasing = true;
+            GameObject e = Instantiate(enemiesToSpawn[i], pos, spawnPoints[i].rotation);
+            e.GetComponent<EnemyAi>().isChasing = true;
+        }
     }
 }

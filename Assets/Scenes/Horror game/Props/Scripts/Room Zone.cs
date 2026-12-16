@@ -2,19 +2,19 @@ using UnityEngine;
 
 public class RoomZone : MonoBehaviour
 {
-    public string displayName;   
+    public string displayName;
 
-    string RoomName => string.IsNullOrEmpty(displayName) ? gameObject.name : displayName;
+    public string RoomName => string.IsNullOrEmpty(displayName) ? gameObject.name : displayName;
 
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player") && RoomNameUI.Instance != null)
-            RoomNameUI.Instance.Show(RoomName);
+            RoomNameUI.Instance.Enter(this);
     }
 
     void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player") && RoomNameUI.Instance != null)
-            RoomNameUI.Instance.Clear(RoomName);
+            RoomNameUI.Instance.Exit(this);
     }
 }
