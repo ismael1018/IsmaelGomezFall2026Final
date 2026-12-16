@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering;
 
 public enum PickupType { PistolAmmo, ShotgunAmmo, Shotgun}
 public class AmmoPickup : MonoBehaviour, IInteractable
@@ -7,6 +8,7 @@ public class AmmoPickup : MonoBehaviour, IInteractable
     public PickupType type = PickupType.PistolAmmo;
     public int amount = 5;
     public AudioClip pickupSound;
+    [Range(0f, 5f)] public float volume = 1f;
 
     public GameObject enemyToSpawn;
     public Transform spawnPoint;
@@ -25,6 +27,9 @@ public class AmmoPickup : MonoBehaviour, IInteractable
         }
 
         SpawnEnemy();
+
+        if (pickupSound != null)
+            AudioSource.PlayClipAtPoint(pickupSound, transform.position, volume);
 
         Destroy(gameObject);
     }

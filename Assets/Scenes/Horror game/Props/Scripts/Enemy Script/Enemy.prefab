@@ -56,8 +56,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 0.7958267, z: 5.2227645}
-  m_Center: {x: 1.5828471e-15, y: 1.2351528, z: 2.1113825}
+  m_Size: {x: 1.9460518, y: 1.1777833, z: 5.288508}
+  m_Center: {x: 0.031145453, y: 1.0441746, z: 2.1442542}
 --- !u!114 &3716474080804842409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,7 +121,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.4
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -129,7 +129,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 2
+  MinDistance: 10
   MaxDistance: 20
   Pan2D: 0
   rolloffMode: 0

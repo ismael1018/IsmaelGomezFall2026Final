@@ -17336,7 +17336,7 @@ MonoBehaviour:
   ammoText: {fileID: 1239965197}
   hasGun: 0
   heldGun: {fileID: 431351827}
-  range: 100
+  range: 150
   ammo: 0
   gunSound: {fileID: 8300000, guid: 6763fbb9a9580fc428c0ebad80bc072d, type: 3}
   hasShotgun: 0
@@ -22061,7 +22061,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3435408435ad35645a712121bad9d40c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.64471817
+      value: -1.073
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3435408435ad35645a712121bad9d40c, type: 3}
       propertyPath: m_LocalRotation.w
