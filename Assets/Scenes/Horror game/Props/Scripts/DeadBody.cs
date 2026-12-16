@@ -10,5 +10,7 @@ public class DeadBody : MonoBehaviour, IInteractable
     {
         if (MessageUi.Instance != null)
             MessageUi.Instance.Show(message, seconds);
+
+        Destroy(this);
     }
 }
