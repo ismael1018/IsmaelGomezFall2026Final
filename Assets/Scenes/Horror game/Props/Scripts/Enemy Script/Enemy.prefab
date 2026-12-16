@@ -72,7 +72,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAi
   isChasing: 1
   chaseVoice: {fileID: 8300000, guid: a378b485d6192a94a9b15c742ac0a2a1, type: 3}
-  debugPath: 1
 --- !u!195 &5154317867025112865
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -107,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd37f388f01b7f2408ad2b986045032e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemyhealth
-  health: 2
+  health: 3
   deathSound: {fileID: 8300000, guid: f082d9b16cb2c65438c3287f08e820cd, type: 3}
 --- !u!82 &2017557355863684405
 AudioSource:
